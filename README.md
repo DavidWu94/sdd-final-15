@@ -1,0 +1,31 @@
+# AI 自傳修飾小幫手
+
+貼上一段 50–800 字的自傳或申請動機、選擇語氣，系統請 AI 改寫成更通順的版本，並給 3 條修改建議。
+
+## 執行步驟
+
+1. `pip install -r requirements.txt`
+2. 複製 `.env.example` 成 `.env`，填入自己的 Groq key（`.env` 不可以 commit）
+3. `python app.py`，再用瀏覽器打開畫面上的網址
+
+沒有 key 時可以用假的 AI：`python app.py --fake`
+
+## 分工表
+
+| 成員編號 | 姓名 | 學號 | GitHub 帳號 |
+| --- | --- | --- | --- |
+| 1（組長） | | | DavidWu94 |
+| 2 | | | leo050225 |
+| 3 | | | 74klw |
+| 4 | | | roger478460-bot |
+
+## 分支命名
+
+N 是成員編號。所有修改都要開分支、發 PR，用 Create a merge commit 合併。
+
+| 任務 | 分支名稱 |
+| --- | --- |
+| 任務 3：無衝突的修改 | `change-N` |
+| 任務 4：加入語氣 | `tone-N` |
+| 任務 5：設定 CI | `ci-setup` |
+| 任務 6：自己的測試 | `test-N` |
