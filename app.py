@@ -18,6 +18,7 @@ def build_demo(ask):
         return result["message"], result["rewrite"], suggestions
 
     with gr.Blocks(title=APP_TITLE) as demo:
+        gr.Markdown(f"使用說明：貼上 {MIN_CHARS}–{MAX_CHARS} 字的自傳或申請動機，選擇語氣，再按「開始改寫」。")
         gr.Markdown(f"# {APP_TITLE}")
         text = gr.Textbox(
             label="原文", lines=8, placeholder=f"請貼上自傳或申請動機，{MIN_CHARS}–{MAX_CHARS} 字"
