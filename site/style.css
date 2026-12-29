@@ -1,0 +1,18 @@
+:root { color-scheme: light dark; --line: #8886; --accent: #c2410c; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.7 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h2 { font-size: 1rem; margin: 20px 0 4px; }
+label, legend { font-weight: 600; }
+form > label { display: block; margin-top: 16px; }
+textarea, select, #key { width: 100%; padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+fieldset { margin: 16px 0; border: 1px solid var(--line); border-radius: 6px; }
+.choice { display: block; font-weight: 400; }
+.hint { margin: 4px 0; font-size: .875rem; opacity: .75; }
+button { width: 100%; padding: 12px; font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+.box { min-height: 46px; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tall { min-height: 140px; }
+ol.box { padding-left: 32px; white-space: normal; }
+footer { margin-top: 32px; font-size: .875rem; opacity: .75; }

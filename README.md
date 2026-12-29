@@ -36,3 +36,17 @@ N 是成員編號。所有修改都要開分支、發 PR，用 Create a merge co
 - `ai_client.py`：AI 呼叫（讀取 API key、組 prompt、呼叫 Groq、提供假 AI）
 - `service.py`：應用邏輯（輸入檢查、字數計算、解析回覆、狀態訊息）
 - `app.py`：介面（Gradio 畫面）
+
+## 線上網站（CD）
+
+網址：https://davidwu94.github.io/sdd-final-15/
+
+main 更新後，`.github/workflows/cd.yml` 會先執行測試，通過才產生靜態網站並部署到 GitHub Pages。網站在瀏覽器裡直接執行本 repo 的 `config.py`、`service.py`、`ai_client.py`，所以規則和訊息與本機版相同。
+
+- 示範模式：使用假的 AI，不需要 key
+- 使用自己的 Groq key：key 只從瀏覽器直接送到 Groq，不會儲存，也不會進 repo
+
+| 檔案 | 職責 |
+| --- | --- |
+| `site/` | 靜態網頁的介面 |
+| `tools/build_site.py` | 產生靜態網站到 `_site` |

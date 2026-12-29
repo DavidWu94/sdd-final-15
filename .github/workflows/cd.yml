@@ -1,0 +1,42 @@
+name: CD
+
+on:
+  push:
+    branches: [main]     # 只有合併進 main 才會部署
+  workflow_dispatch:     # 可以在 Actions 頁面手動重新部署
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:                 # 先跑測試，通過才產生網站
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest
+      - run: python tools/build_site.py
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
