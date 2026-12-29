@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 自傳修飾小幫手</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>AI 自傳修飾小幫手</h1>
+  <p id="guide">載入中…</p>
+
+  <form id="form">
+    <label for="text">原文</label>
+    <textarea id="text" rows="8"></textarea>
+    <p class="hint">目前 <span id="count">0</span> 字（不算空白和換行）</p>
+
+    <label for="tone">語氣</label>
+    <select id="tone"><option value="">請選擇</option></select>
+
+    <fieldset>
+      <legend>AI 來源</legend>
+      <label class="choice"><input type="radio" name="mode" value="fake" checked> 示範模式：固定的示範回覆，不需要 key</label>
+      <label class="choice"><input type="radio" name="mode" value="groq"> 使用自己的 Groq key</label>
+      <div id="key-area" hidden>
+        <label for="key">Groq API key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false">
+        <p class="hint">key 只用來從你的瀏覽器直接呼叫 Groq，不會儲存，重新整理就會清除。請不要在公用電腦上輸入。</p>
+      </div>
+    </fieldset>
+
+    <button id="submit" type="submit" disabled>載入中…</button>
+  </form>
+
+  <section aria-live="polite">
+    <h2>訊息</h2>
+    <p id="message" class="box"></p>
+    <h2>改寫結果</h2>
+    <p id="rewrite" class="box tall"></p>
+    <h2>修改建議</h2>
+    <ol id="suggestions" class="box"></ol>
+  </section>
+
+  <footer>目前版本：<span id="version">本機</span></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
