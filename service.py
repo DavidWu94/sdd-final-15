@@ -52,7 +52,7 @@ def success_message(original, rewrite):
     message = f"改寫完成，共 {length} 字。"
     if length > count_chars(original) * LONG_RATIO:
         message += "改寫後比原文長很多，請確認內容。"
-    return message
+    return message + "送出前請再自己讀一遍。"
 
 
 def polish(text, tone, ask):
