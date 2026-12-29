@@ -1,34 +1,22 @@
-import ai_client
-import config
+"""語氣與建議條數的測試 (roger478460-bot)。使用假的 AI，不需要 key。"""
+import pytest
+
 import service
+from ai_client import make_fake_ask
+
+TEXT = "字" * 50
 
 
-def test_check_input_invalid_or_none_tone():
-    sample = "這是一段長度超過五十個字的測試自傳內容。" * 4
-    for tone in ("不存在的語氣", None, ""):
-        res = service.check_input(sample, tone)
-        assert isinstance(res, str)
-        assert "請選擇語氣" in res
+@pytest.mark.parametrize("tone", ["不存在的語氣", "", None])
+def test_invalid_tone_is_rejected(tone):
+    result = service.polish(TEXT, tone, make_fake_ask())
+    assert result["ok"] is False
+    assert result["message"] == "請選擇語氣。"
 
 
-def test_parse_reply_truncates_to_suggestion_count():
-    raw = "1. 建議一\n2. 建議二\n3. 建議三\n4. 建議四\n5. 建議五"
-    res = service.parse_reply(raw)
-    assert isinstance(res, tuple)
-    items = res[1] if len(res) > 1 and isinstance(res[1], list) else res
-    assert len(items) <= config.SUGGESTION_COUNT
-
-
-def test_parse_reply_fewer_than_three_kept():
-    raw = "1. 只有一條建議"
-    res = service.parse_reply(raw)
-    assert isinstance(res, tuple)
-    items = res[1] if len(res) > 1 and isinstance(res[1], list) else res
-    assert len(items) <= config.SUGGESTION_COUNT
-
-
-def test_polish_uses_fake_ai_without_groq():
-    fake_ask = ai_client.make_fake_ask("1. 精簡開場\n2. 強化成果\n3. 明確動機\n4. 多餘第四條")
-    sample = "這是一段長度超過五十個字的測試自傳內容。" * 4
-    res = service.polish(sample, config.TONES[0], fake_ask)
-    assert res is not None
+@pytest.mark.parametrize("count, expected", [(0, 0), (1, 1), (3, 3), (5, 3)])
+def test_keeps_at_most_three_suggestions(count, expected):
+    lines = "\n".join(f"建議：{i} 條" for i in range(1, count + 1))
+    result = service.polish(TEXT, "正式", make_fake_ask(f"改寫：改寫後的內容\n{lines}"))
+    assert result["ok"] is True
+    assert result["suggestions"] == [f"第 {i} 條" for i in range(1, expected + 1)]
