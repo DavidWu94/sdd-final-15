@@ -6,4 +6,4 @@ MIN_CHARS = 50
 MAX_CHARS = 800
 SUGGESTION_COUNT = 3
 LONG_RATIO = 1.5
-TONES = ["正式", "親切"]
+TONES = ["正式", "親切", "熱情"]
