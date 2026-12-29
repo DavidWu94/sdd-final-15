@@ -16,7 +16,7 @@ def test_invalid_tone_is_rejected(tone):
 
 @pytest.mark.parametrize("count, expected", [(0, 0), (1, 1), (3, 3), (5, 3)])
 def test_keeps_at_most_three_suggestions(count, expected):
-    lines = "\n".join(f"建議：{i} 條" for i in range(1, count + 1))
+    lines = "\n".join(f"建議：第 {i} 條" for i in range(1, count + 1))
     result = service.polish(TEXT, "正式", make_fake_ask(f"改寫：改寫後的內容\n{lines}"))
     assert result["ok"] is True
     assert result["suggestions"] == [f"第 {i} 條" for i in range(1, expected + 1)]
