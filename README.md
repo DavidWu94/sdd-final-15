@@ -29,3 +29,10 @@ N 是成員編號。所有修改都要開分支、發 PR，用 Create a merge co
 | 任務 4：加入語氣 | `tone-N` |
 | 任務 5：設定 CI | `ci-setup` |
 | 任務 6：自己的測試 | `test-N` |
+
+## 系統架構
+
+- `config.py`：設定（語氣清單、字數上下限、建議條數、模型名稱）
+- `ai_client.py`：AI 呼叫（讀取 API key、組 prompt、呼叫 Groq、提供假 AI）
+- `service.py`：應用邏輯（輸入檢查、字數計算、解析回覆、狀態訊息）
+- `app.py`：介面（Gradio 畫面）
