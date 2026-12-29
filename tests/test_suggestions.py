@@ -7,9 +7,8 @@ def test_check_input_invalid_or_none_tone():
     sample = "這是一段長度超過五十個字的測試自傳內容。" * 4
     for tone in ("不存在的語氣", None, ""):
         res = service.check_input(sample, tone)
-        assert isinstance(res, tuple)
-        assert res[0] is False
-        assert "請選擇語氣" in str(res)
+        assert isinstance(res, str)
+        assert "請選擇語氣" in res
 
 
 def test_parse_reply_truncates_to_suggestion_count():
@@ -28,11 +27,8 @@ def test_parse_reply_fewer_than_three_kept():
     assert len(items) <= config.SUGGESTION_COUNT
 
 
-def test_polish_uses_fake_ai_without_groq(monkeypatch):
+def test_polish_uses_fake_ai_without_groq():
     fake_ask = ai_client.make_fake_ask("1. 精簡開場\n2. 強化成果\n3. 明確動機\n4. 多餘第四條")
-    monkeypatch.setattr(ai_client, "groq_ask", fake_ask, raising=False)
-    monkeypatch.setattr(service, "groq_ask", fake_ask, raising=False)
-
     sample = "這是一段長度超過五十個字的測試自傳內容。" * 4
-    res = service.polish(sample, config.TONES[0])
+    res = service.polish(sample, config.TONES[0], fake_ask)
     assert res is not None
